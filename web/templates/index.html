@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StatCan SDMX Vector Browser</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+  <div class="min-h-screen bg-slate-900 text-slate-100">
+    <header class="p-4 border-b border-slate-800 flex items-center justify-between">
+      <h1 class="text-lg font-semibold tracking-tight">StatCan SDMX Explorer</h1>
+      <button id="clearChart" class="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600">Clear chart</button>
+    </header>
+
+    <main class="grid grid-cols-12 gap-0">
+      <!-- Left: Product Card Deck -->
+      <aside class="col-span-3 border-r border-slate-800 p-3 space-y-3">
+        <div class="flex gap-2">
+          <input id="q" class="w-full px-3 py-2 rounded-md bg-slate-800/80 border border-slate-700 focus:outline-none" placeholder="Search products (ID, title, date)" />
+          <button id="search" class="px-3 py-2 rounded-md bg-indigo-600 hover:bg-indigo-500">Search</button>
+        </div>
+        <div id="productCards" class="space-y-3 overflow-auto max-h-[calc(100vh-120px)] pr-1"></div>
+      </aside>
+
+      <!-- Center: Chart Canvas (glassmorphism) -->
+      <section class="col-span-6 p-4">
+        <div class="flex items-center gap-3 mb-3 text-sm text-slate-300">
+          <label for="latestN" class="opacity-80">Latest N periods</label>
+          <input id="latestN" type="number" min="0" value="24" class="w-24 px-2 py-1 rounded-md bg-slate-800/80 border border-slate-700 focus:outline-none" />
+          <span class="opacity-60">0 = full series</span>
+        </div>
+        <div id="dropZone" class="rounded-2xl border border-slate-700 bg-white/5 backdrop-blur-md shadow-xl min-h-[520px] flex items-center justify-center text-slate-300">
+          <div class="text-center pointer-events-none">
+            <div class="text-sm opacity-80">Drop vectors here</div>
+          </div>
+        </div>
+        <div id="chart" class="mt-4"></div>
+      </section>
+
+      <!-- Right: Vector Dock -->
+      <aside class="col-span-3 border-l border-slate-800 p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="text-sm opacity-80">Vectors for product</div>
+          <div id="currentPid" class="text-sm font-mono"></div>
+        </div>
+        <div class="flex gap-2 items-center">
+          <label class="text-xs flex items-center gap-1"><input id="exhaustive" type="checkbox" class="accent-indigo-500" checked /> Exhaustive</label>
+          <input id="maxCombos" type="number" min="0" value="0" title="Max combos (0 auto)" class="w-24 px-2 py-1 rounded-md bg-slate-800/80 border border-slate-700 focus:outline-none" />
+          <button id="loadVectors" class="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600">Load</button>
+        </div>
+        <div class="flex gap-2 items-center">
+          <input id="vectorFilter" class="w-full px-3 py-2 rounded-md bg-slate-800/80 border border-slate-700 focus:outline-none" placeholder="Filter vectors" />
+          <button id="sortVectors" class="px-3 py-2 rounded-md bg-slate-700 hover:bg-slate-600">Sort</button>
+        </div>
+        <div id="vectorChips" class="overflow-auto max-h-[calc(100vh-160px)] pr-1"></div>
+      </aside>
+    </main>
+  </div>
+  
+  <script src="/static/main.js"></script>
+</body>
+</html>
